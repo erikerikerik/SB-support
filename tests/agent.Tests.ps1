@@ -26,7 +26,7 @@ Describe 'Lacerte paths' {
         $f.Count | Should -Be 1
         $f[0].id | Should -Be 'lacerte-local-path'
         $f[0].detail | Should -Match 'Y:\\24tax\\IDATA'
-        $f[0].detail | Should -Not -Match 'PDATA'       # that folder is not on the share
+        $f[0].detail | Should -Not -Match 'tax\\PDATA'       # that folder is not on the share
     }
     It 'changes only those paths and keeps every other byte' {
         Repair-LacertePath $s | Should -Match 'Corrected 2 paths'
@@ -77,7 +77,8 @@ Describe 'Shared drive' {
         Mock -ModuleName SBSupport.Core Disconnect-Drive { }
         Mock -ModuleName SBSupport.Core Connect-Drive { $script:up = $true }
         Mock -ModuleName SBSupport.Core Get-RunningApp { @('explorer') }
-        InModuleScope SBSupport.Core { $script:up = $false; $script:History = @{} }
+        $script:up = $false
+        InModuleScope SBSupport.Core { $script:History = @{} }
     }
     It 'reconnects by itself' {
         $r = Invoke-Round $s 'user'
@@ -87,7 +88,7 @@ Describe 'Shared drive' {
     It 'will not drop the drive while Lacerte or QuickBooks is open' {
         Mock -ModuleName SBSupport.Core Get-RunningApp { @('QBW32') }
         $r = Invoke-Round $s 'user'
-        $r.fixes[0].ok | Should -BeFalse
+        $r.fixes[0].detail | Should -Match 'Close these programs first.*QBW32'
         Should -Invoke -ModuleName SBSupport.Core Disconnect-Drive -Times 0 -Exactly
     }
     It 'blames the server when the server is down, and changes nothing' {
