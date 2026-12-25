@@ -1,0 +1,10 @@
+# Real office details never go in this repo (it is public).
+data/
+agent.json
+*.token
+*.db
+*.pem
+*.key
+__pycache__/
+.DS_Store
+help-*.png

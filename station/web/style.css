@@ -1,0 +1,56 @@
+/* Colours borrowed from old Indigo and Indy workstation cases. */
+:root{--case:#e3e6ec;--panel:#f6f7fa;--ink:#1e2140;--quiet:#5b6080;--indigo:#3f3a8c;--teal:#0b6f75;--amber:#f0b429;--red:#b3263a;--line:#c3c8d6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--case);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.12;margin:0;font-weight:600;letter-spacing:-.02em;max-width:22ch}
+h2{font-size:1.05rem;margin:0 0 .6rem;font-weight:600}
+header{background:var(--indigo);color:#fff;padding:.7rem max(1.2rem,calc(50vw - 36rem));display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:600;font-size:1.1rem}
+main{max-width:72rem;margin:0 auto;padding:2.2rem 1.2rem 4rem;display:grid;gap:2.4rem}
+main>*{min-width:0}
+#subline{margin:-1.9rem 0 0;color:var(--quiet);max-width:65ch}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);padding:.5rem .95rem;border-radius:4px;cursor:pointer}
+button.go{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#needs{display:grid;gap:.7rem}
+#needs:empty{display:none}
+.need{background:var(--panel);border-left:8px solid var(--red);padding:1rem 1.2rem;display:grid;grid-template-columns:1fr auto;gap:.3rem 1.5rem;align-items:center}
+.need.warn{border-color:var(--amber)}
+.need.ask{border-color:var(--indigo)}
+.need strong{font-size:1.1rem}
+.need p{margin:0;color:var(--quiet);max-width:70ch;white-space:pre-line;overflow-wrap:anywhere}
+.need .act{grid-column:2;grid-row:1/span 3;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.need textarea{grid-column:1/-1;width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:4px;min-height:2.8rem}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:44rem}
+th{text-align:left;font-weight:600;padding:.4rem .7rem;color:var(--quiet);font-size:.92rem}
+tbody th{background:var(--panel);color:var(--ink);font-size:1rem;width:15rem}
+tbody th small{display:block;font-weight:400;color:var(--quiet)}
+td{padding:0;width:17%;height:3.4rem}
+td>*{display:flex;align-items:center;width:100%;height:100%;min-height:3.4rem;padding:.4rem .7rem;border:0;border-radius:0;text-align:left;font-weight:600;font-size:.94rem}
+.ok{background:#bfdcd9;color:#0a4347}
+.warn-cell{background:var(--amber);color:#3a2800}
+.bad-cell{background:var(--red);color:#fff}
+.off{background:#d3d6df;color:var(--quiet)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--line)}
+.row span:last-child{text-align:right}
+.row small{display:block;color:var(--quiet)}
+.row .alert{color:var(--red);font-weight:600}
+.empty{color:var(--quiet);margin:0;max-width:52ch}
+#log{list-style:none;margin:0;padding:0}
+#log li{display:grid;grid-template-columns:6.5rem 9rem 1fr;gap:1rem;padding:.4rem 0;border-top:1px solid var(--line);font-size:.94rem}
+#log time{color:var(--quiet)}
+#login{max-width:21rem;margin:18vh auto;display:grid;gap:.7rem;padding:0 1.2rem}
+#login input{font:inherit;padding:.6rem;border:1px solid var(--quiet);border-radius:4px}
+#login-error{color:var(--red);margin:0}
+dialog{border:0;border-top:8px solid var(--indigo);padding:1.4rem;max-width:min(44rem,94vw);color:var(--ink)}
+dialog::backdrop{background:#1e214099}
+dialog pre{background:var(--case);padding:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;font-size:.9rem}
+dialog form{margin-top:1rem;text-align:right}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1rem;margin:0;border-radius:4px}
+#toast:empty{display:none}
+@media(max-width:44rem){.pair{grid-template-columns:1fr}.need{grid-template-columns:1fr}.need .act{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:.5rem}#log li{grid-template-columns:5.5rem 1fr}#log li span:last-child{grid-column:1/-1}}
+tbody th .name{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}

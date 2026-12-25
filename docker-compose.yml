@@ -1,0 +1,6 @@
+services:
+  station:
+    build: ./station
+    restart: unless-stopped
+    ports: ["8443:8443"]
+    volumes: ["./data:/data"]

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SB Support</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>SB Support</h1>
+  <label for="pw">Dashboard password</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <button class="go">Sign in</button>
+  <p id="login-error" role="alert"></p>
+</form>
+<div id="desk" hidden>
+  <header>
+    <span class="brand">SB Support</span>
+    <button id="add">Add a computer</button>
+  </header>
+  <main>
+    <h1 id="headline"></h1>
+    <p id="subline"></p>
+    <section id="needs" aria-label="Needs you"></section>
+    <section>
+      <h2>Computers</h2>
+      <div class="scroll"><table id="board"></table></div>
+    </section>
+    <div class="pair">
+      <section><h2>Firewalla</h2><div id="firewalls"></div></section>
+      <section><h2>Keeps coming back</h2><div id="repeats"></div></section>
+    </div>
+    <section><h2>What happened</h2><ol id="log"></ol></section>
+  </main>
+</div>
+<dialog id="dialog"><div id="dialog-body"></div><form method="dialog"><button>Close</button></form></dialog>
+<p id="toast" role="status"></p>
+<script src="/app.js"></script>
+</body>
+</html>
