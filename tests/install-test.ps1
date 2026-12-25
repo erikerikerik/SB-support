@@ -8,6 +8,13 @@ $data = Join-Path $env:TEMP 'sbdata'
 $env:PATH += ';C:\Program Files\Git\usr\bin;C:\Program Files\Git\mingw64\bin'
 python "$root\station\station.py" init --data $data --name localhost
 if ($LASTEXITCODE) { throw 'init failed' }
+# A real file share, so the helper has a real Y: to connect.
+$share = Join-Path $env:TEMP 'sbshare'
+[void](New-Item -ItemType Directory -Force $share)
+[void](New-SmbShare -Name sbtest -Path $share -FullAccess "$env:COMPUTERNAME\$env:USERNAME")
+$c = Get-Content "$data\config.json" -Raw | ConvertFrom-Json
+$c.office.drives[0].path = "\\$env:COMPUTERNAME\sbtest"
+[IO.File]::WriteAllText("$data\config.json", ($c | ConvertTo-Json -Depth 8))
 $st = Start-Process python -ArgumentList "-u `"$root\station\station.py`" run --data `"$data`"" -PassThru -NoNewWindow
 Start-Sleep 4
 $cfg = Get-Content "$data\config.json" -Raw | ConvertFrom-Json
@@ -47,6 +54,7 @@ try { Save-Screen 'help-2.png' } catch { "No screenshot: $_" }
 $s = Invoke-RestMethod https://localhost:8443/api/state -WebSession $web
 $s | ConvertTo-Json -Depth 8
 if (-not $ok) { throw 'The background half or the Help half never reported' }
+if (-not (@($s.events) | Where-Object { $_.kind -eq 'fixed' -and $_.text -like '*Y: is back*' })) { throw 'Y: was not connected' }
 
 & "$env:ProgramFiles\SB-Support\Uninstall-SBSupport.ps1"
 if (Test-Path "$env:ProgramFiles\SB-Support") { throw 'Uninstall left files behind' }

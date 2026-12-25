@@ -253,7 +253,8 @@ class Station:
         m = self.one("SELECT checked_system FROM machines WHERE name=?", name)
         return {"checked_system": m["checked_system"], "now": time.time(),
                 "findings": [dict(json.loads(r["data"]), id=r["id"])
-                             for r in self.q("SELECT id,data FROM findings WHERE machine=?", name)]}
+                             for r in self.q("SELECT id,data FROM findings f WHERE machine=? AND NOT EXISTS "
+                                         "(SELECT 1 FROM ignored i WHERE i.machine=f.machine AND i.id=f.id)", name)]}
 
     def queue(self, machine, fix, by):
         if fix not in FIXES:
@@ -590,10 +591,18 @@ def cmd_init(data, args):
     print(f"Ready. Now edit {path} (server, drives, printers), then run: python3 station.py run")
 
 
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        # Windows often drops idle connections abruptly. That is not a fault.
+        if not isinstance(sys.exc_info()[1], (ConnectionError, TimeoutError, ssl.SSLError)):
+            super().handle_error(request, client_address)
+
+
 def serve(station, host, port, cert=None):
     H = type("H", (Handler,), {"station": station, "tls": bool(cert)})
-    srv = ThreadingHTTPServer((host, port), H)
-    srv.daemon_threads = True
+    srv = Server((host, port), H)
     if cert:
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         ctx.minimum_version = ssl.TLSVersion.TLSv1_2
